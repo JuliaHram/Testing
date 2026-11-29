@@ -10,7 +10,23 @@ const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+const allowedOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('CORS не разрешён для этого источника'));
+    },
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 
 // Тестовый маршрут для проверки, что backend доступен
