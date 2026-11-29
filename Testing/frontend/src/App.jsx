@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/Home'; // <-- Импортируем новую страницу
+import Home from './pages/Home'; 
 import StudentTest from './pages/StudentTest';
 import TeacherLogin from './pages/TeacherLogin';
 import TeacherDashboard from './pages/TeacherDashboard';

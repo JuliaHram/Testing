@@ -5,7 +5,6 @@ const bcrypt = require('bcryptjs');
 const Test = require('./models/Test');
 const Teacher = require('./models/Teacher');
 
-// ФИКСИРОВАННЫЙ ID ТЕСТА (никогда не меняется)
 const FIXED_TEST_ID = new mongoose.Types.ObjectId('65f1a2b3c4d5e6f7a8b9c0d1');
 
 async function seed() {
@@ -16,11 +15,10 @@ async function seed() {
   await Teacher.deleteMany({});
 
   const test = await Test.create({
-    _id: FIXED_TEST_ID, // <-- Принудительно задаем ID
+    _id: FIXED_TEST_ID,
     title: 'Входное тестирование — WakeUpEnglish',
     questions: [
-
-      // ===== READING — Part 1 =====
+      // ===== READING — Part 1 (1-4) =====
       {
         section: 'Reading', part: 1, type: 'choice',
         questionText: 'Genealogy is a branch of history. It concerns family history, (1) ______ than the national or world history studied at school. It doesn\'t merely involve drawing a family tree, however – tracing your family history can also (2) ______ in learning about your roots and your identity. The internet enables millions of people worldwide to (3) ______ information about their family history, without great (4) ______.',
@@ -45,8 +43,7 @@ async function seed() {
         options: ['fee', 'price', 'charge', 'expense'],
         correctAnswer: 'expense',
       },
-
-      // ===== USE OF ENGLISH — Part 2 =====
+      // ===== USE OF ENGLISH — Part 2 (5-7) =====
       {
         section: 'Use of English', part: 2, type: 'gap',
         questionText: 'The Le Mans race track in France was (5) ______ I first saw some guys doing motorbike stunts.',
@@ -62,8 +59,7 @@ async function seed() {
         questionText: 'I\'d never seen anyone riding a motorbike using just the back wheel before and I was so impressed I went straight home and taught (7) ______ to do the same.',
         correctAnswer: 'myself',
       },
-
-      // ===== USE OF ENGLISH — Part 3 =====
+      // ===== USE OF ENGLISH — Part 3 (8-9) =====
       {
         section: 'Use of English', part: 3, type: 'gap',
         questionText: 'China is currently the largest (8) ______ of garlic. [PRODUCT]',
@@ -76,8 +72,7 @@ async function seed() {
         hint: 'ILL',
         correctAnswer: 'illness',
       },
-
-      // ===== READING — Part 5 =====
+      // ===== READING — Part 5 (10) =====
       {
         section: 'Reading', part: 5, type: 'choice',
         questionText: 'We live on the island of Hale. It is joined to the mainland by a causeway. When there is a high tide and the water rises above the road, nothing can pass until the tide goes out a few hours later. In the first paragraph, what is Caitlin\'s main point about the island?',
@@ -89,8 +84,7 @@ async function seed() {
         ],
         correctAnswer: 'It is only completely cut off at certain times.',
       },
-
-      // ===== READING — Part 6 =====
+      // ===== READING — Part 6 (11) =====
       {
         section: 'Reading', part: 6, type: 'choice',
         questionText: 'A former ballet dancer explains what ballet training involves. "As a former dancer in the Royal Ballet Company here in Britain, I would beg to question this. 11 ______ . With expert teaching and daily practice, its various demands are easily within the capacity of the healthy human body." Which sentence best fits the gap?',
@@ -101,50 +95,47 @@ async function seed() {
         ],
         correctAnswer: 'Ballet technique is certainly extreme but it is not, in itself, dangerous.',
       },
-
-      // ===== READING — Part 7 =====
+      // ===== READING — Part 7 (12-16) =====
       {
         section: 'Reading', part: 7, type: 'choice',
-        questionText: 'Текст о футболисте Duncan Williams. Does the text state how surprised the writer was at Duncan\'s early difficulties? (12)',
+        questionText: 'Does the text state how surprised the writer was at Duncan\'s early difficulties?',
         options: ['Yes', 'No'],
         correctAnswer: 'Yes',
       },
       {
         section: 'Reading', part: 7, type: 'choice',
-        questionText: 'Does the text say that Duncan sometimes seems much more mature than he really is? (13)',
+        questionText: 'Does the text say that Duncan sometimes seems much more mature than he really is?',
         options: ['Yes', 'No'],
         correctAnswer: 'No',
       },
       {
         section: 'Reading', part: 7, type: 'choice',
-        questionText: 'Does the text describe the frustration felt by Duncan\'s father? (14)',
+        questionText: 'Does the text describe the frustration felt by Duncan\'s father?',
         options: ['Yes', 'No'],
         correctAnswer: 'No',
       },
       {
         section: 'Reading', part: 7, type: 'choice',
-        questionText: 'Does the text say that Duncan is on course to reach a high point in his profession? (15)',
+        questionText: 'Does the text say that Duncan is on course to reach a high point in his profession?',
         options: ['Yes', 'No'],
         correctAnswer: 'No',
       },
       {
         section: 'Reading', part: 7, type: 'choice',
-        questionText: 'Does the text explain how Duncan was a good all-round sportsperson? (16)',
+        questionText: 'Does the text explain how Duncan was a good all-round sportsperson?',
         options: ['Yes', 'No'],
         correctAnswer: 'Yes',
       },
-
-      // ===== WRITING =====
+      // ===== WRITING (17) =====
       {
         section: 'Writing', part: 8, type: 'writing', points: 5,
-        questionText: 'Which would you prefer to have: a job which is well paid but monotonous or one which is poorly paid but fulfilling? Why? Write your answer in about 50 words.',
+        questionText: 'Which would you prefer to have: a job which is well paid but monotonous or one which is poorly paid but fulfilling? Why?',
         correctAnswer: '',
       },
-
-      // ===== LISTENING — Part 1 =====
+      // ===== LISTENING — Part 1 (18) =====
       {
         section: 'Listening', part: 1, type: 'choice',
-        questionText: 'Вы услышите сообщение на автоответчике. Почему звонит говорящий?',
+        questionText: 'You hear a message on a telephone answering machine. Why is the speaker calling?',
         options: [
           'to confirm some arrangements',
           'to issue an invitation',
@@ -152,11 +143,10 @@ async function seed() {
         ],
         correctAnswer: 'to issue an invitation',
       },
-
-      // ===== LISTENING — Part 2 =====
+      // ===== LISTENING — Part 2 (19-22) =====
       {
         section: 'Listening', part: 2, type: 'gap',
-        questionText: 'Angela Thomas о спектакле «Spectacled bear». Angela says that it was the ______ of the spectacled bear that first interested her.',
+        questionText: 'Angela says that it was the ______ of the spectacled bear that first interested her.',
         correctAnswer: 'name',
       },
       {
@@ -174,11 +164,10 @@ async function seed() {
         questionText: 'Angela says the bears usually live in ______, though they can also be found in other places.',
         correctAnswer: 'forests',
       },
-
-      // ===== LISTENING — Part 3 =====
+      // ===== LISTENING — Part 3 (23) =====
       {
         section: 'Listening', part: 3, type: 'choice',
-        questionText: 'Speaker 1: что больше всего понравилось в городе, который он посетил?',
+        questionText: 'Speaker 1: what did he like most about the city he visited?',
         options: [
           'the efficiency of the public transport system',
           'the natural beauty of the scenery',
@@ -187,8 +176,7 @@ async function seed() {
         ],
         correctAnswer: 'the range of leisure opportunities',
       },
-
-      // ===== LISTENING — Part 4 =====
+      // ===== LISTENING — Part 4 (24) =====
       {
         section: 'Listening', part: 4, type: 'choice',
         questionText: 'Rachel Reed works in a commercial art gallery. What does Rachel say about her job title?',

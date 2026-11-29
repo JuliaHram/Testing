@@ -15,7 +15,6 @@ const getLevel = (score, total) => {
   return 'A2';
 };
 
-// Функция для нормализации ответов (убираем пробелы и регистр)
 const normalize = (str) => String(str || '').trim().toLowerCase();
 
 export default function TeacherDashboard() {
@@ -99,7 +98,6 @@ export default function TeacherDashboard() {
                   </div>
                 </div>
                 <div className="score-box">
-                  {/* Выводим баллы только за авто-часть */}
                   <div className="score-value">{s.score} / {s.autoChecked || s.total}</div>
                   <div className="score-label">Авто-баллы</div>
                   
@@ -131,12 +129,11 @@ export default function TeacherDashboard() {
                 </div>
                 <div className="answers-grid">
                   {s.answers.map((ans, i) => {
-                    if (i === 16) return null; // Пропускаем эссе
+                    if (i === 16) return null;
 
                     const questionData = s.testId?.questions?.[i];
                     const correctAnswer = questionData?.correctAnswer;
                     
-                    // Сравниваем нормализованные ответы
                     const isCorrect = correctAnswer && normalize(ans) === normalize(correctAnswer);
 
                     let bgColor = '#f3f4f6';
@@ -144,11 +141,11 @@ export default function TeacherDashboard() {
                     
                     if (ans) {
                       if (isCorrect) {
-                        bgColor = '#dcfce7'; // Зеленый фон
-                        textColor = '#166534'; // Темно-зеленый текст
+                        bgColor = '#dcfce7';
+                        textColor = '#166534';
                       } else {
-                        bgColor = '#fee2e2'; // Красный фон
-                        textColor = '#991b1b'; // Темно-красный текст
+                        bgColor = '#fee2e2';
+                        textColor = '#991b1b';
                       }
                     } else {
                       textColor = '#9ca3af';

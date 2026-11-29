@@ -38,7 +38,6 @@ export default function TeacherLogin() {
         <form onSubmit={submit} className="login-form" autoComplete="off">
           {error && <div className="login-error">{error}</div>}
           
-          {/* Обманка для браузера, чтобы он не подставлял пароль */}
           <div style={{ display: 'none' }}>
             <input type="text" name="fakeusernameremembered" />
             <input type="password" name="fakepasswordremembered" />
@@ -51,8 +50,7 @@ export default function TeacherLogin() {
               className="text-input"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Введите ваш email"
-              name="teacher_email_field"
+              placeholder="teacher@wakeupenglish.ru"
               autoComplete="new-email"
               autoFocus
             />
@@ -65,8 +63,7 @@ export default function TeacherLogin() {
               className="text-input"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Введите ваш пароль"
-              name="teacher_password_field"
+              placeholder="••••••••"
               autoComplete="new-password"
             />
           </div>
